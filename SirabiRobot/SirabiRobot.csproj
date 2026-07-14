@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- .NET 8 con soporte de WinForms para Windows -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SirabiRobot</RootNamespace>
+    <AssemblyName>SirabiRobot</AssemblyName>
+    <LangVersion>12.0</LangVersion>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+
+    <!-- Metadatos del producto -->
+    <Product>SirabiRobot</Product>
+    <Description>Robot RPA para automatizar la descarga de Actas Certificadas desde SIRABI sobre una sesión ya autenticada.</Description>
+    <Company>SirabiRobot</Company>
+    <Version>1.0.0</Version>
+
+    <!-- Genera el archivo de configuración de la aplicación (App.config) para System.Configuration si aplica -->
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Automatización del navegador -->
+    <PackageReference Include="Selenium.WebDriver" Version="4.27.0" />
+    <!-- Contiene WebDriverWait, ExpectedConditions y SelectElement (namespace OpenQA.Selenium.Support.UI) -->
+    <PackageReference Include="Selenium.Support" Version="4.27.0" />
+
+    <!-- Acceso a datos ligero, sin Entity Framework -->
+    <PackageReference Include="Dapper" Version="2.1.35" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
+
+    <!-- Logging estructurado -->
+    <PackageReference Include="Serilog" Version="4.1.0" />
+    <PackageReference Include="Serilog.Extensions.Hosting" Version="8.0.0" />
+    <PackageReference Include="Serilog.Extensions.Logging" Version="8.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+
+    <!-- Serialización -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+
+    <!-- Host genérico, inyección de dependencias y configuración (IOptions) -->
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- appsettings.json se copia siempre a la carpeta de salida junto al ejecutable -->
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Se conserva la carpeta Logs en el árbol de salida aunque esté vacía en el repositorio -->
+    <Content Include="Logs\.gitkeep">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>
